@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.Rhistory
+.Rproj.user/
+geo_data/
+raw/
+de/
+de_t7/
+score/
+score_t7/
+t6_clinical/
