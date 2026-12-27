@@ -44,4 +44,6 @@ p <- ggplot(all, aes(x = ord, y = g, ymin = lo, ymax = hi, color = species)) +
   theme(axis.text.x = element_text(angle = 35, hjust = 1), strip.background = element_rect(fill = "grey92"))
 ggsave(file.path(S1, "forest_signatures.png"), p, width = 13, height = 11, dpi = 300)
 ggsave(file.path(S1, "forest_signatures.pdf"), p, width = 13, height = 11)
+ggsave(file.path(S1, "forest_signatures.eps"), p, width = 13, height = 11)
+ggsave(file.path(S1, "forest_signatures.tiff"), p, width = 13, height = 11, dpi = 300, compression = "lzw")
 cat("FOREST DONE\n", flush = TRUE)

@@ -73,6 +73,8 @@ mk_plot <- function(df, ntop, title, fname) {
     theme(strip.background = element_rect(fill = "grey92"))
   ggsave(file.path(S1, fname), p, width = 10, height = 3.2 + 1.8 * length(unique(d$set)), dpi = 300)
   ggsave(file.path(S1, sub("\\.png$", ".pdf", fname)), p, width = 10, height = 3.2 + 1.8 * length(unique(d$set)))
+  ggsave(file.path(S1, sub("\\.png$", ".eps", fname)), p, width = 10, height = 3.2 + 1.8 * length(unique(d$set)))
+  ggsave(file.path(S1, sub("\\.png$", ".tiff", fname)), p, width = 10, height = 3.2 + 1.8 * length(unique(d$set)), dpi = 300, compression = "lzw")
 }
 mk_plot(all_go, 12, "GO biological process: 484-gene consensus (mouse)", "fig4_enrichment_go.png")
 mk_plot(all_kegg, 10, "KEGG pathways: 484-gene consensus (mouse)", "fig5_enrichment_kegg.png")

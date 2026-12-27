@@ -36,12 +36,14 @@ ax.text(0.7, 0.55, "Note: flow counts refer to datasets/accessions, not individu
 fig.tight_layout()
 fig.savefig(os.path.join(S1, "prisma_flow.png"), dpi=300)
 fig.savefig(os.path.join(S1, "prisma_flow.pdf"))
+fig.savefig(os.path.join(S1, "prisma_flow.eps"))
+fig.savefig(os.path.join(S1, "prisma_flow.tiff"), dpi=300, pil_kwargs={"compression": "tiff_lzw"})
 plt.close(fig)
 
 items = [
- (1,"Title","Identify the report as a systematic review.","To do in manuscript","Manuscript title"),
- (2,"Abstract","Structured summary of objectives, methods, results, conclusions.","To do in manuscript","Manuscript abstract"),
- (3,"Introduction - Rationale","Describe rationale for review in context of existing evidence.","To do in manuscript","Manuscript Introduction; priorart.csv (25 screened, 0 high-overlap)"),
+ (1,"Title","Identify the report as a systematic review.","Ready","manuscript_frame.md suggested title (systematic review and meta-analysis)"),
+ (2,"Abstract","Structured summary of objectives, methods, results, conclusions.","Ready","manuscript_frame.md structured abstract"),
+ (3,"Introduction - Rationale","Describe rationale for review in context of existing evidence.","Ready","manuscript_frame.md Introduction §1; priorart.csv (25 screened, 0 high-overlap)"),
  (4,"Introduction - Objectives","State objectives and research questions / hypotheses.","Ready","prereg.md §1-2; stage1_report.md §1-2"),
  (5,"Methods - Eligibility","Specify inclusion/exclusion criteria and operating definitions.","Ready","prereg.md §3; stage1_report.md §8"),
  (6,"Methods - Information sources","Specify all databases, registers, websites, organisations and search dates.","Ready","search_log.md (PubMed, Europe PMC, GEO, ArrayExpress, SRA, GDC, UCSC Xena)"),
@@ -61,10 +63,10 @@ items = [
  (20,"Results - Syntheses","Pooled estimates, CIs, heterogeneity, prediction intervals, sensitivity.","Ready","meta_primary.tsv; gene_meta.tsv; robustness.csv; robustness_signatures.tsv"),
  (21,"Results - Reporting biases","Results of reporting-bias assessments.","Partial","meta_null.tsv; stage1_report.md §2"),
  (22,"Results - Certainty","Certainty of evidence for each outcome.","Not done","Not performed; disclose in manuscript Limitations"),
- (23,"Discussion - Registration","Registration number, protocol access, deviations.","Partial","prereg_frozen_2026-12-26.md; osf_prereg.txt (OSF submission pending); deviations prereg.md §9"),
- (24,"Other - Support","Sources of funding/support.","To do in manuscript","Manuscript Funding statement"),
- (25,"Other - Competing interests","Competing interests.","To do in manuscript","Manuscript Competing interests"),
- (26,"Other - Data availability","Data, code and other materials availability.","Prepared","code/README.md; data_provenance.csv; public GEO/UCSC Xena sources; repository upload pending"),
+ (23,"Discussion - Registration","Registration number, protocol access, deviations.","Ready","10.17605/OSF.IO/FS3HG (retrospective 2026-12-27); prereg_frozen_2026-12-26.md; deviations prereg.md §9"),
+ (24,"Other - Support","Sources of funding/support.","Ready","manuscript_frame.md Funding; stage1_report.md §10 (Talent Start-up Fund of Yin Li)"),
+ (25,"Other - Competing interests","Competing interests.","Ready","manuscript_frame.md Competing interests; stage1_report.md §11 (none declared)"),
+ (26,"Other - Data availability","Data, code and other materials availability.","Ready","public code repository URL in manuscript Data availability; data_provenance.csv; GEO/UCSC Xena; OSF DOI"),
  (27,"Other - Other information","Any other important information.","Ready","stage1_report.md §8 Limitations; prereg.md §9 deviations"),
 ]
 df = pd.DataFrame(items, columns=["Item", "Section", "Checklist_item", "Status", "Evidence_or_target_location"])
